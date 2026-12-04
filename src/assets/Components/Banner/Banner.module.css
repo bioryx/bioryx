@@ -33,13 +33,35 @@
     }
 }
 
-.customBanner{
+/* ── Skeleton loading ──────────────────────────── */
+
+.skeletonWrapper {
+    width: 100%;
+    height: 500px;
+}
+
+.skeletonContainer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .skeletonWrapper {
+        height: 300px;
+    }
+}
+
+/* ── Custom banner ─────────────────────────────── */
+
+.customBanner {
     width: 100%;
     max-height: 500px;
     overflow: hidden;
 }
 
-.customBannerImage{
+.customBannerImage {
     width: 100%;
     height: 100%;
     object-fit: cover;

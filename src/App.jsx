@@ -2,6 +2,7 @@ import './App.css'
 import {BrowserRouter as Router,Routes,Route } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
+import Snowfall from 'react-snowfall'
 import Home from './assets/Pages/Home/Home'
 import Aboutus from './assets/Pages/Aboutus/Aboutus'
 import Contact from './assets/Pages/Contact/Contact'
@@ -14,6 +15,15 @@ function App() {
 
   return (
     <>
+      <Snowfall
+        style={{
+          position: 'fixed',
+          width: '100vw',
+          height: '100vh',
+          zIndex: 9999,
+          pointerEvents: 'none',
+        }}
+      />
       <Router>
         <Routes>
           <Route path='/' element={<Home/>}></Route>

@@ -1,42 +1,78 @@
-.info ul li svg{
-    cursor: pointer;
-    color:var(--bg-over);
+/* ── Footer ─────────────────────────────────────── */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #d6e8d4;
+    padding: 1.6rem 2.5rem;
 }
-.socialIcons svg:hover{
+
+.footer h1 {
     color: var(--primary-color);
+    letter-spacing: 3px;
+    font-size: 2.2rem;
+    margin: 0;
 }
+
+/* ── Social icons row ──────────────────────────── */
+
+.info ul {
+    display: flex;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 .socialIcons {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     display: flex;
     justify-content: center;
     align-items: center;
-
+    border-radius: 50%;
+    background-color: rgba(21, 66, 18, 0.08);
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
-.footer{
-    display: flex;
-    justify-content: space-between;
-    background-color: var(--secondary-color);
-    padding: 1.1rem;
+
+.info ul li svg {
+    cursor: pointer;
+    color: var(--secondary-color);
+    transition: color 0.3s ease;
 }
-.info ul{
-    display: flex;
-    gap: 1.2rem;
-    list-style: none;
+
+.socialIcons:hover {
+    background-color: rgba(21, 66, 18, 0.16);
+    transform: translateY(-2px);
 }
-.footer h1{
-    color:var(--bg-over);
-    letter-spacing: 2px;
+
+.socialIcons:hover svg {
+    color: var(--primary-color);
 }
-@media(max-width: 600px){
-    .footer{
+
+/* ── Copyright line ────────────────────────────── */
+
+.copyright {
+    text-align: center;
+    background-color: #c2d9c0;
+    color: var(--secondary-color);
+    font-family: var(--secondary-font);
+    font-size: 0.82rem;
+    padding: 0.6rem 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* ── Responsive ────────────────────────────────── */
+
+@media (max-width: 600px) {
+    .footer {
         flex-direction: column;
         align-items: center;
         gap: 1rem;
         justify-content: center;
         text-align: center;
-        padding: 1.1rem 0;
+        padding: 1.4rem 1rem;
     }
 }

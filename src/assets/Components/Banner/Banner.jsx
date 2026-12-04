@@ -2,11 +2,14 @@ import style from './Banner.module.css'
 import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import { bannerAPI } from '../../../utils/api'
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
 
 export default function Banner()
 {
     const [bannerUrl, setBannerUrl] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [imageLoaded, setImageLoaded] = useState(false);
 
     useEffect(() => {
         const fetchBanner = async () => {
@@ -32,8 +35,22 @@ export default function Banner()
         };
     }, []);
 
-    if (loading) {
-        return <div className={style.banner}></div>;
+    // Show skeleton while fetching from backend, or while custom banner image is still loading
+    const showSkeleton = loading || (bannerUrl && !imageLoaded);
+
+    if (showSkeleton) {
+        return (
+            <div className={style.skeletonWrapper}>
+                <Skeleton
+                    height="100%"
+                    width="100%"
+                    borderRadius={0}
+                    baseColor="#e0e8de"
+                    highlightColor="#f0f5ee"
+                    containerClassName={style.skeletonContainer}
+                />
+            </div>
+        );
     }
 
     // If a custom banner image exists in MongoDB, display it
@@ -49,6 +66,7 @@ export default function Banner()
                     src={bannerUrl} 
                     alt="Bioryx Banner" 
                     className={style.customBannerImage}
+                    onLoad={() => setImageLoaded(true)}
                 />
             </motion.div>
         );
