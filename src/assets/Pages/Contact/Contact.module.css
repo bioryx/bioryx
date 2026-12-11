@@ -1,38 +1,53 @@
-.devs{
+.pageMain {
+    min-height: calc(100vh - 160px);
+}
+
+.devs {
+    max-width: 1200px;
+    margin: 0.5rem auto 2.5rem;
+    padding: 1rem 1.5rem;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap:10px;
-    color: #223332;
-    margin: 1rem;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    font-family: var(--secondary-font);
+    font-size: 0.88rem;
+    color: var(--secondary-color);
+    text-align: center;
 }
-.contact{
-    display: flex;
-    gap:10px;
+
+.title {
+    font-weight: 600;
+    letter-spacing: 0.04em;
 }
-.dev{
-    display: flex;
-    color: cornflowerblue;
+
+.contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
 }
-.devName::after{
-    content: "||";
-    margin-left: 10px;
-    color: #223332
-}
-.dev p a{
+
+.devLink {
+    color: var(--tertiary-color);
+    font-weight: 600;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
-.dev p a:hover{
+
+.devLink:hover {
+    color: var(--primary-color);
     text-decoration: underline;
-    transition: 0.1s ease-in-out;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
 }
-@media(max-width: 480px){
-    .devName{
-        border-right: 2px solid #22333249;
-    }
-    .devName::after{
-        content: " ";
-        margin-left: 0;
-        margin-bottom: 0;
+
+.separator {
+    color: rgba(78, 99, 90, 0.45);
+}
+
+@media (max-width: 480px) {
+    .devs {
+        font-size: 0.82rem;
+        margin-bottom: 2rem;
     }
 }
