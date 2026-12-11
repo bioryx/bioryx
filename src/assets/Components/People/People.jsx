@@ -18,7 +18,6 @@ const People = () => {
       designation: "Chairperson",
       occupation: "3rd Year BSc Zoology, St Xavier's College Vaikom",
       email: "ahammedihzan79@gmail.com",
-      phoneno: "7907081880",
       img: Ihzan
     },
     {
@@ -27,7 +26,6 @@ const People = () => {
       designation: "Vice Chairperson",
       occupation: "2nd Year MSc Zoology, Sacred Heart College Thevara",
       email: "georgypjoseph@gmail.com",
-      phoneno: "8330886218",
       img: Gregory
     },
     {
@@ -36,7 +34,6 @@ const People = () => {
       designation: "Executive director",
       occupation: "2nd Year BSc Zoology, NSS College Ottapalam",
       email: "igayatrisureshnair@gmail.com",
-      phoneno: "7559871045",
       img: Gayatri
     },
     {
@@ -45,7 +42,6 @@ const People = () => {
       designation: "Director of Operations",
       occupation: "MSc Botany Graduate, Maharajas College Ernakulam",
       email: "nthnnandakumar@gmail.com",
-      phoneno: "6282390873",
       img: Nithin
     },
     {
@@ -54,7 +50,6 @@ const People = () => {
       designation: "Tresurer & Finance Officer",
       occupation: "MSc Zoology Graduate, Sree Narayana College Kannur",
       email: "soniyasuresh979@gmail.com",
-      phoneno: "7510230483",
       img: Soniya
     },
     {
@@ -63,7 +58,6 @@ const People = () => {
       designation: "Media and Creative Director",
       occupation: "3rd Year BSc Zoology, Mar Ivanios College Thiruvananthapuram",
       email: "diahydros@gmail.com",
-      phoneno: "9037753551",
       img: Dia
     },
     {
@@ -72,7 +66,6 @@ const People = () => {
       designation: "Program Director",
       occupation: "BSc Zoology Graduate, Kuriakose Elias College Mannanam",
       email: "rosemaryraju2005@gmail.com",
-      phoneno: "8078771220",
       img: Rosemary
     }
   ];
@@ -114,7 +107,6 @@ const People = () => {
               img={person.img} 
               occupation={person.occupation}
               email={person.email}
-              phoneno={person.phoneno}
             />
           </motion.div>
         ))}

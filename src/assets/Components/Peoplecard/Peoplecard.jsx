@@ -2,7 +2,7 @@ import React from 'react';
 import Tilt from 'react-parallax-tilt';
 import './Peoplecard.css';
 
-const Peoplecard = ({ name, designation, img, occupation, email, phoneno }) => {
+const Peoplecard = ({ name, designation, img, occupation, email}) => {
   return (
     <Tilt 
       tiltReverse={false}
@@ -21,8 +21,7 @@ const Peoplecard = ({ name, designation, img, occupation, email, phoneno }) => {
           <h3 className="people-card-name">{name}</h3>
           <p className="people-card-designation">{designation}</p>
           {occupation && <p className="people-card-occupation">{occupation}</p>}
-          {email && <p className="people-card-contact">📧 {email}</p>}
-          {phoneno && <p className="people-card-contact">📞 {phoneno}</p>}
+          {email && <p className="people-card-contact">{email}</p>}
         </div>
       </div>
     </Tilt>

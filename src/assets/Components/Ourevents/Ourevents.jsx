@@ -17,7 +17,11 @@ const [currentPage, setCurrentPage] = useState(1);
 const [totalPages, setTotalPages] = useState(1);
 const [loading, setLoading] = useState(true);
 const pastRef = useRef(null);
-const isInitialLoad = useRef(true);
+const prevPageRef = useRef(currentPage);
+
+useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
 
 useEffect(() => {
   const fetchEvents = async () => {
@@ -40,12 +44,11 @@ useEffect(() => {
 }, [currentPage]);
 
 useEffect(() => {
-  if (isInitialLoad.current) {
-    isInitialLoad.current = false;
-    return;
-  }
-  if (pastRef.current) {
-    pastRef.current.scrollIntoView({ behavior: 'smooth' });
+  if (prevPageRef.current !== currentPage) {
+    prevPageRef.current = currentPage;
+    if (pastRef.current) {
+      pastRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 }, [currentPage]);
 
